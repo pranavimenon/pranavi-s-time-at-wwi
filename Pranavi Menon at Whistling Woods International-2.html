@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pranavi Menon at Whistling Woods International</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0f5a43;--grid:#ffffff14;--paper:#ebe9e1;--sheet:#f8f6ef;--ink:#201a1a;--mut:#6b675f;--lime:#c9f55a;--lav:#cfc7f1;--vio:#7a62e0;--mint:#a9d9c5;--teal:#1f8a6a;--moss:#d3de9f;--sand:#e9d9b4;
+--dbg:#fbfaf7;--dink:#1c1b19;--dmut:#6a665e;--dline:#e4e1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b4533;--dbg:#151412;--dink:#ecebe6;--dmut:#a09c92;--dline:#2f2d28}}
+:root[data-theme="dark"]{--bg:#0b4533;--dbg:#151412;--dink:#ecebe6;--dmut:#a09c92;--dline:#2f2d28}
+html{font-size:clamp(16px,.35vw + 11px,26px);scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:1.75rem 1.75rem;color:var(--ink);font:400 1rem/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.025em;margin:0}
+a{color:inherit}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--lime);z-index:30}
+#bar{position:fixed;top:calc(.9rem + env(safe-area-inset-top,0px));right:max(.9rem,env(safe-area-inset-right,0px));z-index:40;display:flex;gap:.6rem;align-items:center}
+#focus{display:flex;align-items:center;gap:.65rem;border:0;background:var(--paper);color:var(--ink);font:600 .85rem "Instrument Sans",sans-serif;padding:.5rem .75rem .5rem 1rem;border-radius:99px;cursor:pointer;box-shadow:0 3px 0 #0005}
+#focus i{position:relative;width:2.1rem;height:1.2rem;border-radius:99px;background:#b9b5aa;transition:background .25s}
+#focus i::after{content:"";position:absolute;top:.15rem;left:.15rem;width:.9rem;height:.9rem;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0004;transition:transform .25s}
+#focus[aria-checked=true] i{background:var(--teal)}
+#focus[aria-checked=true] i::after{transform:translateX(.9rem)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.hl{color:#201a1a;position:relative;background:var(--c,var(--lav));box-shadow:inset 0 0 0 1.5px var(--h,var(--vio));padding:0 .1em;margin:0 .05em}
+.hl::before,.hl::after{content:"";position:absolute;width:.16em;height:.16em;min-width:7px;min-height:7px;border-radius:50%;background:var(--h,var(--vio))}
+.hl::before{left:-4px;top:-4px}.hl::after{right:-4px;bottom:-4px}
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(5.5rem,14vh,8rem) 1.25rem clamp(3rem,8vh,5rem);overflow:hidden}
+.stack{position:relative;width:min(40rem,100%)}
+.stack::before,.stack::after{content:"";position:absolute;inset:0;background:#f3f2ee;border-radius:.7rem;z-index:0}
+.stack::before{transform:rotate(5deg) translate(.9rem,.4rem)}.stack::after{transform:rotate(-4deg) translate(-.6rem,.6rem);background:#dedcd4}
+.card{position:relative;z-index:1;background:var(--paper);border-radius:.8rem;padding:clamp(2.4rem,7vw,4rem) clamp(1.5rem,6vw,3.4rem) clamp(2rem,5vw,3rem);box-shadow:0 18px 40px #0006}
+.clip{position:absolute;top:-1.4rem;left:2.2rem;width:2.1rem;height:5.2rem;border:5px solid #8c8c8c;border-radius:1.3rem;transform:rotate(8deg);z-index:2}
+.card h1{font-size:clamp(2.5rem,8.5vw,4.6rem);line-height:.98}
+.card .at{color:var(--teal)}
+.card .sub{font:italic clamp(1.25rem,3.4vw,1.6rem)/1.3 "Instrument Serif",serif;margin:1.6rem 0 2.2rem;max-width:24ch}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem 1rem}
+.tape,.btn{display:inline-block;background:#cdc6b4;font:500 1.2rem "Instrument Serif",serif;padding:.55rem 1.5rem;text-decoration:none;color:var(--ink);border:0;cursor:pointer;transform:rotate(-1.5deg);clip-path:polygon(0 8%,3% 0,97% 4%,100% 0,98% 92%,100% 100%,3% 96%,0 100%)}
+.tape:nth-child(2){transform:rotate(1.2deg)}
+.gl{display:inline-block;margin-top:1.6rem;font-size:.85rem;color:#8d897f;text-decoration:none}
+.gl:hover{text-decoration:underline}
+.intro{height:240vh}
+.intro .in{position:sticky;top:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:4rem 1.4rem}
+.intro p{font:400 clamp(1.7rem,4.4vw,3.1rem)/1.2 "Instrument Serif",serif;letter-spacing:-.02em;color:#fff;max-width:21em;margin:0 auto;text-align:center}
+.wd{opacity:.22;transition:opacity .25s}.wd.on{opacity:1}
+.sec{max-width:58rem;margin:0 auto;padding:2rem 1rem 3.5rem}
+.sec>h2{color:#fff;font-size:clamp(2.2rem,6vw,3.6rem);margin:0 0 1.2rem}
+.bucket{margin:0 0 2.4rem;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s}
+.bucket.in{opacity:1;transform:none}
+.tab{display:inline-block;background:var(--tc);border-radius:.9rem .9rem 0 0;padding:.5rem 1.4rem;font:italic 1.4rem "Instrument Serif",serif;margin-left:1.2rem;position:relative;z-index:3}
+.cover{position:relative;z-index:2;background:var(--paper);border-radius:.9rem;padding:1.9rem clamp(1.2rem,4vw,2.5rem);box-shadow:0 16px 32px #0006;border-left:.6rem solid var(--tc);transition:border-radius .3s .5s}
+.fold.open .cover{border-bottom-left-radius:0;border-bottom-right-radius:0;transition-delay:0s}
+.cover h2{font-size:clamp(2.2rem,6.5vw,3.8rem);line-height:1}
+.cover .ct{font-size:1rem;color:var(--mut);margin:.7rem 0 1rem}
+.cover p{margin:0 0 1.3rem;max-width:56ch;font-size:1.05rem}
+.inside{max-height:0;overflow:hidden;transition:max-height .8s cubic-bezier(.3,.9,.3,1);position:relative;z-index:1}
+.inside .sheet{transform:translateY(-60px);opacity:0;transition:transform .8s cubic-bezier(.34,1.45,.64,1),opacity .4s}
+.fold.open .inside .sheet{transform:none;opacity:1}
+.sheet{background:var(--sheet);border-radius:0 0 .9rem .9rem;padding:1.7rem clamp(1.1rem,4vw,2.4rem) 1.9rem clamp(2.9rem,8vw,5rem);position:relative;box-shadow:0 16px 32px #0006}
+.sheet::before{content:"";position:absolute;left:1.1rem;top:1.9rem;bottom:1.9rem;width:1.25rem;background:radial-gradient(circle at .62rem .62rem,#1d1a17 0 .44rem,#b9b9b9 .44rem .56rem,transparent .56rem) 0 0/1.25rem 9.4rem repeat-y}
+.sheet>h3{font-size:2.4rem;line-height:1;margin-bottom:.9rem}
+.item{padding:1rem 0;border-top:1px solid #0002}
+.item h4{font-size:1.7rem;line-height:1.1;margin-bottom:.4rem}
+.b{margin:0 0 .9rem}
+.when{display:inline-block;font-size:.8rem;font-weight:600;background:var(--lav);padding:1px .65rem;border-radius:99px;color:var(--ink)}
+.stamp{margin-left:.6rem}.stamp.FY{background:#f7c9b6}.stamp.SY{background:#bfe0f0}.stamp.TY{background:#f6dc8c}
+.b strong{display:block;font-weight:600;margin-top:.2rem}
+.b p{margin:0;max-width:64ch}
+.b ul{margin:.2rem 0 0;padding-left:1.2rem}
+.ach{border-left:3px solid var(--teal);padding-left:.8rem;margin-top:.4rem}
+.achl{display:block;font:italic 1.05rem "Instrument Serif",serif;color:var(--teal)}
+.crown{display:inline-grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#e0a800);border:1.5px solid #b98600;box-shadow:inset 0 0 0 2px #fff7;vertical-align:middle;margin-left:.4rem;transform:rotate(8deg)}
+.crown svg{width:.7rem;height:.7rem;fill:#6b4a00}
+.lk{display:inline-block;margin:.25rem .5rem 0 0;font-size:.9rem;font-weight:600;background:var(--moss);padding:2px .75rem;border-radius:99px;text-decoration:none}
+.shut{margin-top:1rem}
+.star{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#e0a800);color:#6b4a00;font-size:.95rem;line-height:1;box-shadow:inset 0 0 0 2px #fff7;border:1.5px solid #b98600;transform:rotate(-10deg);vertical-align:middle;margin-left:.35rem}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{padding:.7rem .6rem;border-bottom:1px solid #0002;text-align:left;vertical-align:middle}
+thead th{font-size:.8rem;font-weight:600;color:var(--mut)}
+td small{display:block;font-size:.75rem;color:var(--mut)}
+td b{font:400 1.9rem/1.1 "Instrument Serif",serif}
+tr.cg th,tr.cg td{padding-top:2.2rem;border-bottom:0;font:400 1.9rem "Instrument Serif",serif}
+.gloss .panel{background:var(--paper);border-radius:.9rem;padding:1.8rem clamp(1.2rem,4vw,2.5rem);box-shadow:0 16px 32px #0006}
+.gloss h2{color:var(--ink);font-size:2.4rem;margin-bottom:.8rem}
+.gloss ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem 1.4rem}
+.jump{margin-top:1.8rem}
+.gloss li{display:flex;align-items:center;gap:.7rem}
+footer{color:#cfe8dc;text-align:center;padding:1rem 1rem 3rem;font-size:.95rem}
+/* focus mode: clean document */
+#up{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));transform:translateY(160%);z-index:40;border:0;background:var(--paper);color:var(--ink);font:600 .95rem "Instrument Sans",sans-serif;padding:.75rem 1.4rem;border-radius:99px;box-shadow:0 6px 0 #0005;cursor:pointer;opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.34,1.45,.64,1),opacity .25s}
+#up.show{transform:none;opacity:1;pointer-events:auto}
+body.doc #up{background:var(--dbg);color:var(--dink);box-shadow:0 0 0 1px var(--dline)}
+#theme{display:none;background:var(--dbg);color:var(--dink);box-shadow:0 0 0 1px var(--dline);border-radius:99px;padding:.2rem}
+body.doc #theme{display:flex}
+#theme button{border:0;background:transparent;color:inherit;font:600 .8rem "Instrument Sans",sans-serif;padding:.4rem .8rem;border-radius:99px;cursor:pointer}
+#theme button[aria-pressed=true]{background:var(--dink);color:var(--dbg)}
+body.doc.d-light{--dbg:#fbfaf7;--dink:#1c1b19;--dmut:#6a665e;--dline:#e4e1d8}
+body.doc.d-dark{--dbg:#151412;--dink:#ecebe6;--dmut:#a09c92;--dline:#2f2d28}
+#doc{display:none}
+body.doc{background:var(--dbg);background-image:none;color:var(--dink)}
+body.doc #site,body.doc #prog{display:none}
+body.doc #doc{display:block}
+body.doc *{transition:none!important;animation:none!important}
+body.doc html,html:has(body.doc){scroll-behavior:auto}
+body.doc #focus{background:var(--dbg);color:var(--dink);box-shadow:0 0 0 1px var(--dline)}
+#doc{max-width:40rem;margin:0 auto;padding:clamp(5rem,12vw,8rem) 1.5rem 6rem;font-size:1.02rem;line-height:1.75}
+#doc h1{font-size:clamp(3rem,10vw,4.8rem);line-height:1}
+#doc h1 i{color:var(--dmut)}
+#doc .kick{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dmut);margin:0 0 1rem}
+#doc .dsub{font:italic 1.4rem/1.4 "Instrument Serif",serif;color:var(--dmut);margin:1rem 0 3.5rem}
+#doc p{margin:0 0 1.2rem}
+#doc h2{font-size:2rem;margin:5.5rem 0 1.8rem;display:flex;align-items:baseline;gap:1rem}
+#doc h2 span{font:500 .8rem "Instrument Sans",sans-serif;color:var(--dmut);letter-spacing:.08em}
+#doc h3{font-size:1.4rem;font-style:italic;margin:3.5rem 0 1.2rem;color:var(--dmut)}
+#doc .de{margin:0 0 2.6rem}
+#doc .de h4{font:600 1.05rem "Instrument Sans",sans-serif;letter-spacing:0;margin:0 0 .6rem}
+#doc .db{margin:0 0 1.1rem}
+#doc .db p{margin:0;color:var(--dink)}
+#doc .db ul{margin:.1rem 0 0;padding-left:1.2rem}
+#doc .hd{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;font-size:.95rem;margin-bottom:.15rem}
+#doc .when{background:transparent;padding:0;color:var(--dmut);font-weight:500}
+#doc .stamp{margin:0;padding:0 .6rem;color:var(--dink)}
+#doc .stamp.FY{background:#f7c9b64d}#doc .stamp.SY{background:#bfe0f04d}#doc .stamp.TY{background:#f6dc8c4d}
+#doc .ach{border-left:2px solid var(--teal);padding-left:.9rem;margin:.3rem 0 .4rem}
+#doc .ac{display:block;font-style:italic;color:var(--teal)}
+#doc .ach b{display:block;font-weight:600}
+#doc table{margin:.4rem 0}
+#doc th,#doc td{border-bottom:1px solid var(--dline);padding:.9rem .5rem}
+#doc td b,#doc tr.cg th,#doc tr.cg td{font:400 1.6rem "Instrument Serif",serif}
+#doc tr.cg th,#doc tr.cg td{padding-top:2.2rem;border-bottom:0}
+#doc td small,#doc thead th{color:var(--dmut)}
+#doc .star{margin-left:.3rem}
+#doc ul.gl2{list-style:none;padding:0;margin:0}
+#doc ul.gl2 li{display:flex;gap:.8rem;align-items:center;margin:0 0 .8rem}
+#doc .foot{margin-top:6rem;color:var(--dmut);font-size:.9rem}
+@media (max-width:480px){th,td{padding:.55rem .3rem}.cover h2{line-height:1.05}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.bucket{opacity:1;transform:none}.wd{opacity:1}}
+</style></head><body>
+<div id="prog"></div>
+<div id="bar"><div id="theme" role="group" aria-label="Reading theme"><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="false">Dark</button></div><button id="focus" role="switch" aria-checked="false">Focus mode<i></i></button></div>
+
+<button id="up" aria-label="Back to the top of the page">Shoot me back up ↑</button>
+<div id="site">
+<section class="hero"><div class="stack"><div class="card" id="card"><div class="clip"></div>
+<h1>Pranavi Menon <span class="at">@</span> <span class="hl" style="--c:var(--mint);--h:var(--teal)">Whistling Woods</span> International</h1>
+<p class="sub">An extensive report of her time spent here.</p>
+<div class="cta"><a class="tape" href="#academia">Academia</a><a class="tape" href="#extra">Extra-Curriculars</a></div>
+<a class="gl" href="#glossary">(Glossary)</a></div></div></section>
+
+<section class="intro" id="story"><div class="in"><p id="blurb"></p></div></section>
+
+<section class="sec" id="academia"><h2>Academia</h2><div id="acad"></div></section>
+<section class="sec" id="extra"><h2>Extra-Curriculars</h2><div id="buckets"></div></section>
+<section class="sec gloss" id="glossary"><div class="panel"><h2>Glossary</h2><ul id="gl"></ul><div class="cta jump"><a class="tape" href="#academia">Academia</a><a class="tape" href="#extra">Extra-Curriculars</a></div></div></section>
+<footer>Pranavi Menon | Mumbai</footer>
+</div>
+<div id="doc"></div>
+
+<script>
+const BLURB="My motto here has been to say yes to everything.\n\nWhich is why in three years I have studied hard and fast, all while running a blog, editing for a magazine, writing plays and audio-stories, heading festivals, making content, performing and learning the unglamorous (and glamorous) parts of live events.\n\nThis is a report of it all.";
+// item: [title, links[[label,url]], blocks]; block: [date, role, text, isAchievement, stampOverride, list]
+const B=[
+{n:"Student Clubs & Teams",tc:"var(--lav)",blurb:"The groups I belonged to, built or led.",i:[
+["Khwaab",[],[
+["Jul ’23 – Apr ’24","Social Media & Content","Handled copywriting, design, reels, and photography, including shooting photography for Khwaab’s Musical Night Freshers."],
+["","Event Coordinator","Coordinated campus events and initiatives including Friday Dance Breaks, Teachers Day, Bibliotherapy (book club and reviews), and Melodians (singing and jamming sessions)."],
+["","Khwaab Champion of the Month","Recognized as the inaugural Volunteer of the Month.",1]]],
+["Whistles and Echoes (WWI Blog)",[],[["Aug ’24 – May ’26","Editor-in-Chief","Curated and edited articles across Literature, Sports, Anime, Photography, Music, and Opinion, and handled social media copywriting for the Whistles & Echoes page."]]],
+["Spotlight (WWI Magazine)",[],[["Jul ’24 – Mar ’26","Editor","Worked as an editor and occasional photographer across 20+ magazine issues."]]],
+["5th Veda",[],[
+["Sep ’24 – Jun ’26","Backstage & Production Volunteer (2024)","Coordinated backstage and stage workflows for celebrity panels featuring the teams and casts of Gadar 2, Stree 2, 12th Fail, and Amar Singh Chamkila."],
+["","Team Head (2025 – 2026)","Led end-to-end live event and production operations, managing backstage logistics, artist and guest hospitality, stage management, and pre-production for major campus events including Celebrate Cinema (2025) and Cadence (2025 & 2026)."]]],
+["Goonj (WWI Podcast)",[],[
+["2023 – 2026","Voice Actor","Voiced Mithali Raj for the Women’s Day special episode.",0,["FY","TY"]],
+["","Writer, Director & Actor","Wrote, directed, and acted in the fictional audio story Ctrl + Shft."]]],
+["Little Big Pictures (WWI Documentary Forum)",[],[["Oct ’24 – Dec ’25","Event POC, Hospitality Lead & Emcee","Served as the primary Event POC for all documentary screenings, managing coordination from setup to execution, overseeing guest, filmmaker, and attendee hospitality, and emceeing select screenings."]]],
+["The Debating Consortium",[],[["Sep ’23 – Jul ’24","Vice President","Handled coordination, communication, and preparation for weekly meetings, drafted club guidelines, and oversaw debate proceedings alongside the President.",0,["FY"]]]],
+["Internship & Placement Committee",[],[["Mar ’25 – Dec ’25","","Aided the Student Services Department during Internship & Placement season with outreach, communication and coordination."]]]
+]},
+
+{n:"Events",tc:"var(--mint)",blurb:"The ones I hosted, performed at, photographed, headed or helped run.",i:[
+["Celebrate Cinema",[],[
+["Oct ’23 – Nov ’23","Volunteer for Workshops & Panels","Coordinated pre-production and handled on-day coordination for 20+ workshops."],
+["Sep ’24","Celebrate Cinema Choir & Student Performances","Performed in the choir across all three days with dedicated songs for each guest, and performed an acoustic set on closing night."],
+["Oct ’25","Student Performances","Performed with a full band on the closing night."]]],
+["Inbox",[],[
+["Feb ’24","Competitor","",1,null,["Won 3rd Place in Complete the Story"]],
+["Jan ’25 – Feb ’25","Host & Performer","Performed in the launch event and hosted a few build-up events."],
+["","Photography Team","Shot event content as part of the photography team on main days, eliminations, and build-up events."],
+["","Competitor","",1,null,["Won Miss Inbox","Won 2nd Place in Complete the Story","Won 1st Place in 60 Seconds of Fame","Won 3rd Place in Voice of WWI","Won the Championship"]],
+["Jan ’26 – Mar ’26","Head of Auditorium Events","Co-headed auditorium events for the inter-disciplinary competition."],
+["","Game Builder & Creator","Introduced a live multiplayer Family Feud game and independently built the game site."],
+["","Host & Performer","Performed at the event launch, hosted and coordinated build-up events, and hosted Mr. & Ms. Inbox on the main event days."],
+["","Competitor","",1,null,["Won 3rd Place in JAM","Won 1st Place in Voice of WWI","Won 1st Place in Obstacle Race","Won the Championship"]]]],
+["WWCL (Whistling Woods Cricket League) ’25 & ’26",[],[
+["Mar ’25","Event Coverage (Photos & Videos)","Shot live coverage for WWI’s Instagram page on behalf of Button Creative."],
+["Mar ’26 – Apr ’26","Head of Rules & Regulations","Drafted rules and regulations for the 10th season and oversaw player auctions, team signings, and scoring."]]],
+["Saksham",[],[
+["Apr ’24","Event Volunteer","Worked in event coordination."],
+["Apr ’25","Head of Saksham","Oversaw the flea market, panel, marketing, internal publicity, hospitality, social media, budgeting, and build-up events."],
+["","Performer","Performed a song at the launch event and was part of the theme showcase."],
+["","Director & Editor","Directed and edited the Blood Donation AV."],
+["Mar ’26","Head of Internal Publicity","Oversaw internal communications, including emailers, social media, build-up events, and the launch."],
+["","Writer & Director","Wrote and directed the event theme AV."]]],
+["Cadence Music Festival",[],[
+["May ’25","Event Photographer","Shot photography for the fest."],
+["","Songwriting Competitor","Won 1st place in the songwriting competition.",1],
+["Mar ’26 – Apr ’26","Event Photographer","Shot event photography for main days and build-up events."],
+["","Performer","Performed original music and performed as part of WWI’s first girl group."],
+["","Panel Emcee","Emceed Sonu Nigam & Salim Merchant’s panel."]]],
+["Aiyanna ’26",[],[["May ’26","Event Photographer","Shot photography for musical performances and the fashion showcase, with photos used by the Vanilla feature."]]],
+["Alumni Meet ’24, ’25 & ’26",[],[
+["Mar ’24","","Handled outreach, hospitality, digital design, marketing, and copywriting for the Om Shanti Om-themed SMC Alumni Meet."],
+["Feb ’25","Hospitality & Outreach Coordinator","Handled alumni invitations, hospitality, and outreach. Also oversaw the gifts/goodies and photobooth sections."],
+["Mar ’26","Hospitality & Outreach Coordinator","Handled alumni invitations, hospitality, and outreach."],
+["","Host","Hosted an activity segment in the function."]]],
+["Onam Celebrations ’24 & ’25",[],[
+["Sep ’24","Head of Decor","Led Pookalam design and creation and oversaw event decor."],
+["Aug ’25 – Sep ’25","Head of Decor","Headed decor and Pookalam preparations."],
+["","Performer","Part of the group dance performance."]]],
+["Twisted Diwali",[],[["Nov ’23","Event Head","Led a CSR event reimagining Diwali celebrations and collaborated with Khwaab on a Vision Rescue stall."]]],
+["Seniors Farewell",[],[["May ’25","Scriptwriter, Host & Performer","Scripted, hosted, and performed at the farewell for SMC seniors (Class of 2025)."]]],
+["SMC Masterclass Marathons ’23 – ’26",[],[["","Emcee & Panel Moderator","Served as emcee for the SMC Masterclass Marathon and moderated a panel with Vishal Punjabi.",0,["FY","SY","TY"]]]],
+["Originals by School of Music",[],[["Nov ’25","Photographer & Event Coverage","Handled photography and event coverage."]]]]},
+
+{n:"Internships & Job Opportunities",tc:"var(--moss)",blurb:"Where I took what I was learning outside the classroom.",i:[
+["NCPA Connections ’24",[],[["Jan ’24","Event Coordination & Hospitality Volunteer","Volunteered in event coordination and hospitality across the two-day event."]]],
+["Kala Ghoda ’24",[],[["Jan ’24","Event Volunteer (on behalf of 70EMG)","Served as In-charge of the Children’s Literature vertical at Kitab Khana, working as the sole staff member on site to handle event coordination, sound, tech, AV, setup, hospitality, backstage, and audience management."]]],
+["NCPA",[],[["Feb ’24","Social Media Voxpops","Interviewed the audience and cast for social media voxpops after the opening show of Constellations, directed by Bruce Guthrie and starring Aahana Kumra and Kunaal Roy Kapur."]]],
+["Coldplay ’25",[],[["Jan ’25","Production Volunteer: Venue Inspection & Construction Team","Worked on the Venue Inspection & Construction team for Coldplay’s Music of the Spheres World Tour in Mumbai, overseeing the assembly and management of physical infrastructure for a safe, functional, and impactful event space."]]],
+["Button Creative",[],[["Mar ’25 – Apr ’25","Creative Intern","Wrote ad copy and developed concepts across ad films, print, and social for brands including Pride of Cows, Go Cheese, The Health Factory, Saanjh, WWI, and A Star Academy, while contributing to content ideation and strategy."]]],
+["Viral Fission",[],[
+["Jun ’25 – Aug ’25","Content Production & Creation Executive","Scripted 460+ product-focused reels and collaborated with 30+ influencers for Flipkart’s creator-led, trend-driven content initiative, managing on-set shoots and supervising edits for Flipkart Play. Also directed 2–3 minute influencer tech reviews for Flipkart’s mobile project and set a record of 38 videos shot in a single day."],
+["","Youngest Interim Team Lead","Managed end-to-end content operations and pre-production by overseeing creator collaborations, aligning scripts with brand guidelines, and training new hires.",1]]]]},
+
+{n:"Representing WWI",tc:"var(--sand)",blurb:"Moments when I spoke, performed or reported on behalf of the college, in India and abroad.",i:[
+["KUMA (Korean University of Media Arts)",[],[["Jul ’24","","Attended a one-week summer course in Arts, Entertainment & Media Management at the Korean University of Media Arts in Sejong-Si, South Korea, representing Whistling Woods International."]]],
+["Newsroom Live",[],[["Mar ’25","Journalist Correspondent","Reported from India as the first journalist correspondent for a journalism exercise with Toronto Metropolitan University."]]],
+["SMPTE: On Air Live",[["Watch the broadcast","https://youtu.be/-2cbKNYKmb8?si=a84W8s69tz0ulUx3"]],[["Aug ’25 – Oct ’25","Content & Editorial Team Lead","Conceptualized, designed, and curated a one-hour YouTube broadcast on behalf of Whistling Woods International, and wrote, directed, and voiced content segments for cohesive storytelling."],
+["","Moderator/Host","Played host and moderator in a segment of the broadcast, conducting a simulated open-forum discussion with the students of WWI over their industries and its futures."]]],
+["Global Campus Studio",[],[["Sep ’25 – Nov ’25","","Participated in an international online semester with fellow universities from Canada, Chile, Germany, and the UK, completed collaborative assignments, and represented WWI on the final panel discussion sharing key learnings and experiences."]]],
+["Wicked: For Good Premiere",[],[["Nov ’25","Choir Co-Lead","Co-led the choir and musical performance for the Wicked: For Good movie premiere representing Whistling Woods International."]]],
+["Adobe Next Live Mumbai",[],[["Jul ’26 – Aug ’26","Student Conference Delegate for WWI","Represented Whistling Woods International at Adobe’s student conference alongside delegates from across India, connecting with creative leaders, educators, and emerging talent around design and film."]]]]},
+
+{n:"Miscellaneous",tc:"var(--pnk,#f3b0c8)",blurb:"The other bits.",i:[
+["Adobe Next @ WWI",[],[["May ’26","","Won 1st place in the AI filmmaking competition.",1]]],
+["Pocket Aces",[],[["Feb ’24","Discussion Participant","Appeared in the pilot episode of Pocket Aces’ new YouTube channel Pocket Change (later renamed Filtercopy Candid), joining generational discussions on politics, sociology, society, and culture."]]],
+["Red Bull In My Hood",[],[
+["Sep ’24","Event Photographer","Shot artist photography and Red Bull sponsor content for Red Bull In My Hood featuring Karan Kanchan."],
+["May ’25","Event Photographer","Shot artist photography and Red Bull sponsor content for Red Bull In My Hood featuring Kratex."]]],
+["Live TV",[],[["Sep ’24","Sub-Head of Production & Segment Crew","Served as Sub-Head of Production across shows and segments, overseeing set construction, equipment management, services, F&B, budgeting, coordination, and scheduling, and worked as an editor, cameraperson, and in hospitality and communications for a dedicated segment."]]],
+["Convocation of the Class of 2024",[],[["Jan ’25","Public Relations Representative for WWI","Covered quotes and key moments from the Convocation of the Class of 2024 on behalf of Whistling Woods International."]]],
+["Do Cup Chai",[],[["Apr ’25 – May ’25","Director’s Assistant","Worked as Director’s Assistant on the short film Do Cup Chai."]]],
+["Who Am I?",[],[["Oct ’23","Writer & Director","Wrote and directed a play for the Theatre and Drama class with BBA SMC and Filmmaking students."]]],
+["WWI Instagram",[],[["Jun ’25","","Starred in a music video for Whistling Woods International’s Instagram page.",0,["SY"],null,["Watch on Instagram","https://www.instagram.com/p/DLK0etapOW1/"]],["Dec ’25","","Featured in a Christmas music video for Whistling Woods International’s Instagram page.",0,null,null,["Watch on Instagram","https://www.instagram.com/reel/DSrQQa2jMZb/?bqrl=aWwzN3RrZmxmeWFs"]]]],
+]}
+];
+
+const GPA=[["Year 1","FY",[["Sem 1","8.42"],["Sem 2","8.09"]],"8.2"],["Year 2","SY",[["Sem 3","8.04"],["Sem 4","8.86"]],"8.4"],["Year 3","TY",[["Sem 5","8.63"],["Sem 6","8.89"]],"8.7"]];
+const CG="8.5";
+const NAMES={FY:"First year",SY:"Second year",TY:"Third year"};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+function pm(t,end){let m=t.match(/([A-Z][a-z]{2}) ’(\d\d)/);if(m)return(2000+ +m[2])*12+MO[m[1]];m=t.match(/\d{4}/);return +m[0]*12+(end?4:5)}
+function yrs(d){if(!d)return[];const ps=d.split(" – "),a=pm(ps[0],0),b=pm(ps[ps.length-1],1);return[["FY",2023*12+5,2024*12+4],["SY",2024*12+5,2025*12+4],["TY",2025*12+5,2026*12+4]].filter(([n,s,e])=>a<=e&&b>=s).map(x=>x[0])}
+const stamp=(d,o)=>(o||yrs(d)).map(n=>`<span class="when stamp ${n}" title="${NAMES[n]}">${n}</span>`).join("");
+const STAR='<span class="star" title="Rank 1" aria-label="Rank 1">★</span>';
+const tbl=()=>`<table><thead><tr><th></th><th>Semester</th><th>Semester</th><th>Year</th></tr></thead><tbody>${GPA.map(([y,t,ss,g])=>`<tr><th>${y}</th>${ss.map(([l,v])=>`<td><small>${l}</small><b>${v}</b>${STAR}</td>`).join("")}<td><small>Average</small><b>${g}</b></td></tr>`).join("")}<tr class="cg"><th><span class="hl">CGPA</span></th><td colspan="3"><span class="hl" style="--c:var(--mint);--h:var(--teal)">${CG}</span>${STAR}</td></tr></tbody></table>`;
+const CROWN='<span class="crown" title="Championship" aria-label="Championship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span>';
+const liDoc=z=>`<li>${esc(z)}</li>`;
+const li=z=>`<li>${esc(z)}${z==="Won the Championship"?CROWN:""}</li>`;
+const bl=k=>k?`<a class="lk" href="${k[1]}" target="_blank" rel="noopener">${esc(k[0])}</a>`:"";
+const blk=([d,r,x,a,o,l,k])=>{const rest=`${r?`<strong>${esc(r)}</strong>`:""}${x?`<p>${esc(x)}</p>`:""}${l?"<ul>"+l.map(li).join("")+"</ul>":""}${bl(k)}`;return `<div class="b">${d?`<span class="when">${esc(d)}</span>`:""}${(d||o)?stamp(d,o):""}${a?`<div class="ach"><span class="achl">Achievement</span>${rest}</div>`:rest}</div>`};
+// folds
+function fold(id,tc,tab,title,sub,blurb,inner,openLbl){return `<article class="bucket"><div class="tab" style="background:${tc}">${tab}</div><div class="fold" id="${id}" style="--tc:${tc}"><div class="cover"><h2>${title}</h2><div class="ct">${sub}</div><p>${blurb}</p><button class="btn go" data-id="${id}" aria-expanded="false" aria-controls="in-${id}">${openLbl}</button></div><div class="inside" id="in-${id}"><div class="sheet"><h3>${title}</h3>${inner}<button class="btn shut go" data-id="${id}">Close the file</button></div></div></div></article>`}
+$("#acad").innerHTML=fold("gpa","var(--moss)","Grades","GPA","CGPA "+CG,"Semester by semester, with year averages.",tbl(),"Open the table");
+$("#buckets").innerHTML=B.map((k,n)=>fold("b"+n,k.tc,`${n+1} of ${B.length}`,esc(k.n),`${k.i.length} entries`,esc(k.blurb),k.i.map(([t,l,bs])=>`<div class="item"><h4>${esc(t)}</h4>${bs.map(blk).join("")}${l.map(([a,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener">${esc(a)}</a>`).join("")}</div>`).join(""),"Open the file")).join("");
+$("#gl").innerHTML=`<li>${STAR} Rank 1</li><li>${CROWN} Championship</li>`+["FY","SY","TY"].map(n=>`<li>${stamp("",[n])} ${NAMES[n]}</li>`).join("");
+$("#blurb").innerHTML=BLURB.split("\n\n").map(p=>p.split(" ").map(w=>`<span class="wd">${esc(w)}</span>`).join(" ")).join("<br><br>");
+const words=[...document.querySelectorAll(".wd")];
+function toggle(id){
+ const f=$("#"+id),ins=$("#in-"+id),open=!f.classList.contains("open");let closed=false;
+ if(open)document.querySelectorAll(".fold.open").forEach(o=>{if(o!==f){closed=true;shut(o)}});
+ if(open){f.classList.add("open");ins.style.maxHeight=ins.scrollHeight+"px";setTimeout(()=>{if(f.classList.contains("open"))ins.style.maxHeight="none"},900)}
+ else shut(f);
+ mark(id,open);
+ setTimeout(()=>f.parentElement.scrollIntoView({behavior:"smooth",block:"start"}),closed?820:0);
+}
+function shut(f){const ins=$("#in-"+f.id);ins.style.maxHeight=ins.scrollHeight+"px";void ins.offsetHeight;f.classList.remove("open");ins.style.maxHeight="0px";mark(f.id,false)}
+function mark(id,open){document.querySelectorAll(`.go[data-id="${id}"]`).forEach(b=>{b.setAttribute("aria-expanded",open);if(!b.classList.contains("shut"))b.textContent=open?"Close the file":(id==="gpa"?"Open the table":"Open the file")})}
+document.querySelectorAll(".go").forEach(b=>b.onclick=()=>toggle(b.dataset.id));
+// focus mode: one clean document
+const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+$("#doc").innerHTML=`<p class="kick">Whistling Woods International</p><h1>Pranavi <i>Menon</i></h1><p class="dsub">An extensive report of her time spent here.</p>${BLURB.split("\n\n").map(t=>`<p>${esc(t)}</p>`).join("")}
+<h2><span>01</span>Academia</h2>${tbl()}
+<h2><span>02</span>Extra-Curriculars</h2>${B.map(k=>`<h3>${esc(k.n)}</h3>${k.i.map(([t,l,bs])=>`<div class="de"><h4>${esc(t)}</h4>${bs.map(([d,r,x,a,o,ls,k])=>{const body=`${r&&a?`<b>${esc(r)}</b>`:""}${x?`<p>${esc(x)}</p>`:""}${ls?"<ul>"+ls.map(liDoc).join("")+"</ul>":""}`;return `<div class="db"><div class="hd">${!a&&r?`<b>${esc(r)}</b>`:""}${d?`<span class="when">${esc(d)}</span>`:""}${(d||o)?stamp(d,o):""}</div>${a?`<div class="ach"><span class="ac">Achievement</span>${body}</div>`:body}${k?`<p>${A(k[1],esc(k[0]))}</p>`:""}</div>`}).join("")}${l.map(([a,u])=>`<p>${A(u,esc(a))}</p>`).join("")}</div>`).join("")}`).join("")}
+<div class="foot">Pranavi Menon | Mumbai</div>`;
+const up=$("#up");
+up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+const upCheck=()=>up.classList.toggle("show",scrollY+innerHeight>=document.documentElement.scrollHeight-innerHeight*.8&&scrollY>innerHeight);
+addEventListener("scroll",upCheck,{passive:true});addEventListener("resize",upCheck);
+let dt=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+function setDT(t){dt=t;document.body.classList.toggle("d-dark",t==="dark");document.body.classList.toggle("d-light",t==="light");document.querySelectorAll("#theme button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t))}
+document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>setDT(b.dataset.t));setDT(dt);
+let fm=false;
+$("#focus").onclick=()=>{fm=!fm;$("#focus").setAttribute("aria-checked",fm);document.body.classList.toggle("doc",fm);document.documentElement.style.scrollBehavior="auto";scrollTo(0,0);upCheck();setTimeout(()=>document.documentElement.style.scrollBehavior="",50)};
+const card=$("#card"),prog=$("#prog"),intro=$("#story");
+function onScroll(){
+ if(fm)return;
+ const h=document.documentElement,y=scrollY;
+ prog.style.width=(y/(h.scrollHeight-innerHeight)*100)+"%";
+ const k=Math.min(y/innerHeight,1);card.style.transform=`translateY(${k*-40}px) rotate(${k*-3}deg) scale(${1-k*.06})`;
+ const r=intro.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1),n=Math.round(p*1.15*words.length);
+ words.forEach((w,i)=>w.classList.toggle("on",i<n));
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".bucket").forEach(f=>io.observe(f));
+</script></body></html>
